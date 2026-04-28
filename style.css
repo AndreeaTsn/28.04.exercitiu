@@ -1,1 +1,75 @@
-header{border: 2px solid salmon}
+.header-container {
+    border: 2px solid salmon;
+    grid-area: header-area;
+}
+
+.main-container {
+    border: 2px solid green;
+    grid-area: main-area;
+}
+
+.about {
+    border: 2px solid yellow;
+    grid-area: about-area;
+}
+
+.news {
+    border: 2px solid pink;
+    grid-area: news-area;
+}
+
+.links {
+    border: 2px solid black;
+    grid-area: links-area;
+}
+
+.ads {
+    border: 2px solid greenyellow;
+    grid-area: ads-area;
+}
+
+.footer-container {
+    border: 2px solid violet;
+    background-color: violet;
+    grid-area: footer-area;
+}
+
+.grid {
+    height: 100vh;
+    width: 100vw;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+        "header-area"
+        "main-area"
+        "ads-area"
+        "news-area"
+        "footer-area"
+        "links-area"
+        "about-area";
+}
+
+@media(min-width: 720px) {
+    .grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "header-area header-area"
+            "main-area  news-area"
+            "about-area  links-area"
+            "footer-area  ads-area"
+        ;
+    }
+}
+@media(min-width: 1020px) {
+.grid {
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+        grid-template-areas:
+            "header-area header-area header-area header-area"
+            "main-area main-area ads-area news-area"
+            "main-area main-area about-area links-area"
+            "footer-area footer-area footer-area footer-area"
+
+        ;
+    }
+    
+}
